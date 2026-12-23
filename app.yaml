@@ -1,0 +1,12 @@
+kind: wasmer.io/App.v0
+name: restaurant-review-blog
+package: .
+
+# Wasmer krijon databazën dhe vendos vetë DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD.
+capabilities:
+  database:
+    engine: mysql
+
+locality:
+  regions:
+    - fr-roub1

@@ -1,0 +1,395 @@
+.admin-bar {
+    background: var(--wine);
+    color: #fff;
+}
+
+.admin-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.85rem 1.15rem;
+}
+
+.admin-brand {
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-user {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: #f4dde2;
+    font-size: 0.9rem;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    width: 100%;
+}
+
+.admin-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.4rem;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-nav a:hover,
+.admin-nav a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.count {
+    min-width: 1.4rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--saffron);
+    color: var(--ink);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.admin-main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.15rem 3rem;
+}
+
+.admin-main > .flash {
+    margin: 0 0 1.25rem;
+}
+
+.admin-main h1 {
+    margin: 0 0 1rem;
+    font-family: var(--display);
+    font-size: 1.8rem;
+}
+
+.admin-main > h1 + .muted {
+    margin: -0.5rem 0 1.25rem;
+}
+
+.admin-main h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.1rem;
+}
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.page-head h1 {
+    margin: 0;
+}
+
+.narrow {
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.medium {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 0.85rem;
+}
+
+/* Paneli: numrat */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--pine);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+a.stat:hover {
+    border-color: var(--pine);
+}
+
+.stat-alert {
+    border-top-color: var(--saffron);
+    background: #fffaf0;
+}
+
+.stat-value {
+    font-family: var(--display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    margin-top: 0.35rem;
+    font-weight: 600;
+}
+
+.stat-note {
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.admin-main .panel-head h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.35rem;
+}
+
+.mod-list,
+.top-list,
+.mod-cards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mod-list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.mod-list li:last-child {
+    border-bottom: 0;
+}
+
+.mod-list p {
+    margin: 0.35rem 0 0;
+}
+
+.mod-list .actions-left {
+    margin-top: 0.6rem;
+}
+
+.top-list {
+    counter-reset: top;
+}
+
+.top-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.6rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    counter-increment: top;
+}
+
+.top-list li::before {
+    content: counter(top) ".";
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.top-list li:last-child {
+    border-bottom: 0;
+}
+
+.top-score {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Moderimi */
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+}
+
+.tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tabs a[aria-current="page"] {
+    border-color: var(--pine);
+    background: var(--pine);
+    color: #fff;
+}
+
+.tab-count {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.mod-cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.mod-cards .review-head + .review-head {
+    margin-top: 0.45rem;
+}
+
+.mod-cards p {
+    margin: 0.6rem 0 0;
+}
+
+.mod-restaurant {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Kategoritë */
+
+.inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.inline-form input[type="text"] {
+    flex: 1 1 12rem;
+    width: auto;
+}
+
+.category-list {
+    margin: 0;
+    padding: 0.35rem 1.25rem;
+    list-style: none;
+}
+
+.category-list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.category-list li:last-child {
+    border-bottom: 0;
+}
+
+.category-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.category-foot form {
+    margin: 0;
+}
+
+.category-foot .hint {
+    margin: 0;
+}
+
+/* Fotot */
+
+.thumb-cell {
+    width: 5.5rem;
+}
+
+.thumb {
+    width: 4.5rem;
+    height: 3.25rem;
+    object-fit: cover;
+    border-radius: 0.35rem;
+}
+
+.thumb.photo-empty span {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1rem;
+}
+
+.photo-current {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.photo-current img {
+    width: 8rem;
+    height: 5.5rem;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+}
+
+@media (max-width: 640px) {
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+
+    .thumb-cell {
+        width: auto;
+    }
+
+    .thumb {
+        width: 100%;
+        height: 9rem;
+        margin-bottom: 0.5rem;
+    }
+}
