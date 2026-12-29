@@ -8,6 +8,10 @@ Vizitorët zbulojnë restorante, lexojnë vlerësimet dhe artikujt e blogut. Pë
 
 Të gjitha restorantet, përdoruesit dhe vlerësimet në databazë janë **fiktive**.
 
+| Lista e restoranteve | Faqja e restorantit |
+|---|---|
+| ![Lista e restoranteve](docs/restorantet.jpg) | ![Faqja e restorantit](docs/restoranti.jpg) |
+
 ---
 
 ## Teknologjitë
@@ -89,6 +93,7 @@ restaurant-review-blog/
 │   └── helpers.php      Escaping, validimi, formatimi
 ├── css/style.css, css/admin.css
 ├── uploads/restaurants/ Fotot (.htaccess ndalon ekzekutimin e skripteve)
+├── docs/                Pamjet për README
 ├── tests/test_portal.py Testet automatike (opsionale)
 ├── database.sql
 ├── app.yaml, wasmer.toml Konfigurimi për Wasmer
