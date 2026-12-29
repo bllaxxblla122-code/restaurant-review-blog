@@ -61,11 +61,18 @@ function install(string $email, string $password): void
 }
 
 $installed = has_admin();
+$needsKey = is_hosted();
+$keyMissing = $needsKey && !admin_key_is_set();
 $errors = [];
 $email = '';
 
-if (!$installed && is_post()) {
+if (!$installed && !$keyMissing && is_post()) {
     verify_csrf();
+
+    if ($needsKey && !admin_key_matches($_POST['admin_key'] ?? null)) {
+        sleep(1);
+        $errors[] = 'Çelësi i adminit nuk është i saktë.';
+    }
 
     $email = mb_strtolower(post_text('email'));
     $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
@@ -103,12 +110,22 @@ page_header('Instalimi');
             <h1>Tashmë i instaluar</h1>
             <p>Kjo faqe është e bllokuar, sepse admini ekziston.</p>
             <a class="btn btn-primary" href="login.php">Hyr</a>
+        <?php elseif ($keyMissing): ?>
+            <h1>Mungon çelësi</h1>
+            <p>Te Wasmer shto një secret me emrin <strong>ADMIN_KEY</strong> (së paku 16 shenja), bëj deploy përsëri dhe rifresko faqen.</p>
         <?php else: ?>
             <h1>Instalimi</h1>
             <p class="muted">Krijohen tabelat, restorantet demo dhe llogaria jote e adminit.</p>
             <?php show_errors($errors); ?>
             <form method="post" action="install.php">
                 <?= csrf_field() ?>
+                <?php if ($needsKey): ?>
+                    <label class="field">
+                        <span>Çelësi i adminit</span>
+                        <input type="password" name="admin_key" autocomplete="off" required>
+                        <small class="hint">Vlera e ADMIN_KEY që vendose te Wasmer.</small>
+                    </label>
+                <?php endif; ?>
                 <label class="field">
                     <span>Email-i i adminit</span>
                     <input type="email" name="email" value="<?= e($email) ?>" maxlength="190" autocomplete="email" required>

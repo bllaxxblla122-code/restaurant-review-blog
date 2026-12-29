@@ -47,7 +47,8 @@ Vlerat e lidhjes me databazën janë te `config.php`. Për XAMPP dhe Laragon ato
 ### Online (Wasmer)
 
 1. Te [wasmer.io](https://wasmer.io) krijo një aplikacion nga ky repo, me databazë **MySQL**. `app.yaml` dhe `wasmer.toml` janë gati.
-2. Sapo të përfundojë deploy-i, hap `/install.php`, zgjidh email-in dhe fjalëkalimin e adminit dhe kliko **Instalo**. Bëje menjëherë, që të mos e bëjë dikush tjetër.
+2. Te cilësimet e aplikacionit shto një **secret** me emrin `ADMIN_KEY` (së paku 16 shenja të rastësishme) dhe bëj deploy përsëri. Mos e shkruaj kurrë në GitHub.
+3. Hap `/install.php`, shkruaj çelësin, zgjidh email-in dhe fjalëkalimin e adminit dhe kliko **Instalo**. Pa çelës instalimi është i bllokuar.
 
 Të dhënat e databazës i jep vetë Wasmer. Sesionet dhe fotot e reja ruhen në MySQL, sepse disku i serverit zbrazet me çdo deploy.
 
@@ -75,6 +76,7 @@ restaurant-review-blog/
 ├── register.php, login.php, logout.php
 ├── my_reviews.php       Vlerësimet e përdoruesit me statusin e tyre
 ├── review_delete.php    Fshirja e vlerësimit të vet
+├── admin_key.php        Hapi i dytë i hyrjes për adminin (vetëm në hosting)
 ├── install.php          Instalimi i parë online (bllokohet pasi të ketë admin)
 ├── image.php            Shfaq fotot e ruajtura në MySQL
 ├── admin/
@@ -87,6 +89,7 @@ restaurant-review-blog/
 │   ├── app.php          Ngarkon gjithçka; çdo faqe e fillon me të
 │   ├── db.php           Lidhja PDO dhe funksionet db_all/db_one/db_run
 │   ├── auth.php         Sesioni, rolet, CSRF, njoftimet
+│   ├── guard.php        Çelësi i adminit dhe kufiri i provave
 │   ├── session_store.php Sesionet në MySQL (vetëm në hosting)
 │   ├── uploads.php      Kontrolli dhe ruajtja e fotove
 │   ├── layout.php, admin_layout.php
@@ -153,6 +156,8 @@ categories 1 ──< N restaurants 1 ──< N reviews >── 1 users
   - Pranohen vetëm JPG dhe PNG deri në 5 MB. Lloji kontrollohet nga përmbajtja me `getimagesize()`, jo nga emri i skedarit.
   - Ruhen me emër të rastësishëm.
   - `.htaccess` ndalon ekzekutimin e PHP-së te `uploads/`.
+- **Çelësi i adminit:** në hosting paneli hapet vetëm me fjalëkalim dhe `ADMIN_KEY`. Ndryshimi i çelësit i mbyll të gjitha sesionet e adminit.
+- **Kufiri i provave:** pas 8 provave të gabuara për një llogari, hyrja bllokohet 15 minuta.
 - **Sesioni dhe header-at:** cookie me `HttpOnly` dhe `SameSite=Lax`, plus `X-Frame-Options: DENY` dhe `X-Content-Type-Options: nosniff`.
 
 ## Testimi

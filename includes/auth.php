@@ -50,6 +50,11 @@ function start_app_session(): void
     header('X-Frame-Options: DENY');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: same-origin');
+    header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+        . "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    if (is_hosted()) {
+        header('Strict-Transport-Security: max-age=31536000');
+    }
 }
 
 // Përdoruesi i kyçur lexohet nga databaza në çdo kërkesë,
@@ -120,6 +125,9 @@ function require_admin(): array
     $user = require_login();
     if ($user['role'] !== 'admin') {
         abort(403, 'Kjo faqe është vetëm për administratorët.');
+    }
+    if (!admin_key_confirmed()) {
+        redirect(url('admin_key.php'));
     }
 
     return $user;

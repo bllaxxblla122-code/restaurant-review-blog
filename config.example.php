@@ -21,5 +21,9 @@ return [
     // sepse disku i serverit zbrazet me çdo deploy.
     'hosted'  => $hosted ? '1' : '',
 
+    // Çelësi sekret i adminit (së paku 16 shenja). Në hosting është i detyrueshëm:
+    // vendose si "secret" ADMIN_KEY te Wasmer. Mos e shkruaj kurrë këtu ose në GitHub.
+    'admin_key' => $env('ADMIN_KEY', ''),
+
     'site_name' => $env('SITE_NAME', 'Sofra'),
 ];
